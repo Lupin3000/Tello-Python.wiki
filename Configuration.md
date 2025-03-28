@@ -1,6 +1,6 @@
 This Python solution uses 2 different libraries to communicate with the controllers.
 
-- **macOS:** hdiapi
+- **macOS:** hidapi
 - **Linux:** evdev
 
 Therefore the controllers are configured differently for both systems!
