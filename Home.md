@@ -4,4 +4,4 @@ Welcome to the Tello-Python wiki! Here you will find some more details.
 
 - [Installation](https://github.com/Lupin3000/Tello-Python/wiki/Installation)
 - Configuration
-- WLAN connection
+- [WLAN connection](https://github.com/Lupin3000/Tello-Python/wiki/WLAN-connection-to-Tello-Drone)
