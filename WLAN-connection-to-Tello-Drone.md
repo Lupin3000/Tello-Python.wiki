@@ -8,7 +8,7 @@ $ nmcli d
 $ nmcli d wifi list
 
 # connect to Tello Drone access point
-$ nmcli d wifi connect TELLO-??????
+$ nmcli d wifi connect TELLO-SSID
 ```
 
 # macOS
@@ -17,6 +17,9 @@ $ nmcli d wifi connect TELLO-??????
 # get service status and WLAN interface
 $ networksetup -listnetworkserviceorder
 
+# turn WLAN on (optional)
+$ networksetup -setairportpower en0 on
+
 # connect to Tello Drone access point
-$ networksetup -setairportnetwork en0 TELLO-??????
+$ networksetup -setairportnetwork en0 TELLO-SSID
 ```
