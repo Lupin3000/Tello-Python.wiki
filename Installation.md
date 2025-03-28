@@ -29,6 +29,8 @@ $ source venv/bin/activate
 
 **root**
 
+The root user should install required system-wide Python packages and allow permissions to `/dev/input/*`.
+
 ```shell
 # update packages (optional)
 $ apt update && apt upgrade -y
@@ -41,6 +43,8 @@ $ usermod -aG input [USERNAME]
 ```
 
 **user**
+
+The user should install required project Python packages via virtualenv.
 
 ```shell
 # clone repository
@@ -68,6 +72,8 @@ $ source venv/bin/activate
 # unihiker
 
 **root**
+
+On Unihiker you need to use the root user. Anyway, you can execute all following commands.
 
 ```shell
 # update packages (optional)
