@@ -34,4 +34,7 @@ $ networksetup -setairportpower <INTERFACE> on
 
 # connect as station to Tello Drone access point
 $ networksetup -setairportnetwork <INTERFACE> <TELLO-SSID>
+
+# show network details (optional)
+$ sudo wdutil info
 ```
