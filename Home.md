@@ -1,4 +1,4 @@
-# Welcome to the Tello-Python wiki!
+Welcome to the Tello-Python wiki! Here you will find some more details.
 
 ## Table of Contents
 
