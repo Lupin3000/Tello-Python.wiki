@@ -1,3 +1,7 @@
+# Tello Access Point
+
+The Tello drone SSID is by default TELLO-XXXXXX. If you changed the SSID, you need to adapt the provided examples.
+
 # nmcli
 
 You can establish a WLAN connection on Linux via the GUI or Terminal (_command line_). On Unihiker the web interface doesn't allow empty password! You need to establish WLAN connection via Terminal.
@@ -11,15 +15,13 @@ $ nmcli d
 # list access points
 $ nmcli d wifi list
 
-# connect to Tello Drone access point
-$ nmcli d wifi connect TELLO-SSID
+# connect as station to Tello Drone access point
+$ nmcli d wifi connect <TELLO-SSID>
 ```
 
 # macOS
 
 You can establish a WLAN connection on macOS via the GUI or Terminal (_command line_).
-
-> In this example, we assume your WLAN interface is `en0`. However, it may be different.
 
 Here's an example for your terminal.
 
@@ -28,8 +30,8 @@ Here's an example for your terminal.
 $ networksetup -listnetworkserviceorder
 
 # turn WLAN on (optional)
-$ networksetup -setairportpower en0 on
+$ networksetup -setairportpower <INTERFACE> on
 
-# connect to Tello Drone access point
-$ networksetup -setairportnetwork en0 TELLO-SSID
+# connect as station to Tello Drone access point
+$ networksetup -setairportnetwork <INTERFACE> <TELLO-SSID>
 ```
