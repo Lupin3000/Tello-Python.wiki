@@ -1,5 +1,9 @@
 # nmcli
 
+You can establish a WLAN connection on Linux via the GUI or Terminal (_command line_). On Unihiker the web interface doesn't allow empty password! You need to establish WLAN connection via Terminal.
+
+> If `nmcli` is not available -> `$ apt install -y network-manager`
+
 ```shell
 # determine WLAN interface
 $ nmcli d
@@ -12,6 +16,12 @@ $ nmcli d wifi connect TELLO-SSID
 ```
 
 # macOS
+
+You can establish a WLAN connection on macOS via the GUI or Terminal (_command line_).
+
+> In this example, we assume your WLAN interface is `en0`. However, it may be different.
+
+Here's an example for your terminal.
 
 ```shell
 # get service status and WLAN interface
