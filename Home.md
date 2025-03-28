@@ -2,5 +2,5 @@
 
 ## Table of Contents
 
-- Installation
+- [Installation](https://github.com/Lupin3000/Tello-Python/wiki/Installation)
 - Configuration
