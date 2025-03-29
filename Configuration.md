@@ -58,6 +58,81 @@ analog_right_y_index = <str>
 
 ## Python hidapi
 
+To find `vendor` and `product` ids, list all hid devices.
+
+```python
+from hid import enumerate
+
+
+if __name__ == "__main__":
+    for device in enumerate():
+        print(device)
+```
+
+Now you can create an other Python script (_with correct values for constants_) and collect configuration values.
+
+```python
+from signal import signal, SIGINT
+from hid import device
+from sys import exit
+from time import sleep
+from types import FrameType
+from typing import Optional
+
+
+VENDOR: int = 6353
+PRODUCT: int = 37888
+REPORT_LENGTH: int = 64
+DELAY: float = 0.25
+
+
+def signal_handler(sig: int, frame: Optional[FrameType]) -> None:
+    """
+    Handles incoming system signals and raises always an KeyboardInterrupt.
+
+    :param sig: The signal number.
+    :type sig: int
+    :param frame: The current stack frame.
+    :type frame: Optional[FrameType]
+    :return: None
+    """
+    _ = frame
+
+    print(f'[INFO] Signal "{sig}" received.')
+    raise KeyboardInterrupt
+
+
+if __name__ == '__main__':
+    signal(SIGINT, signal_handler)
+
+    controller = None
+
+    try:
+        controller = device()
+        controller.open(VENDOR, PRODUCT)
+        controller.set_nonblocking(True)
+        controller_name = controller.get_product_string()
+        controller_manufacturer = controller.get_manufacturer_string()
+        print(f'[INFO] Connected with "{controller_name}" controller from "{controller_manufacturer}".')
+    except Exception as err:
+        print(f'[ERROR] Failed to connect to controller: {err}')
+        exit(1)
+
+    try:
+        while True:
+            data = controller.read(REPORT_LENGTH)
+
+            if data:
+                print(data)
+
+            sleep(DELAY)
+    except KeyboardInterrupt:
+        print('[INFO] Application stopped by user.')
+    finally:
+        controller.close()
+
+```
+
 **hidapi template**
 
 ```
