@@ -170,3 +170,5 @@ Inside file `main.py` you can modify following constants:
 - **WINDOW_NAME:** Title of HUD (_video stream_) window.
 
 > You should not change the values of the constants DELAY and SHUTDOWN. This can cause problems if you don't know 100% what you are changing.
+
+Set STREAM to False on headless systems or if screen resolution is smaller `height: 720px` `width: 960px`.
