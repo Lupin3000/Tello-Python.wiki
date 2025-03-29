@@ -9,6 +9,13 @@ Therefore the controllers are configured differently for both systems!
 
 In the `config` folder you will find examples of predefined controllers. However, you can change/adjust existing configurations and add new ones.
 
+If you use Python evdev, you can find out the controller configuration very quickly with just one command!
+
+```shell
+# get controller configuration
+(venv) $ python3 -m evdev.evtest
+```
+
 **hidapi template**
 
 ```
